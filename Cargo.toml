@@ -1,0 +1,60 @@
+# ======================================================
+# =============== Project Metadata =====================
+# ======================================================
+
+[package]
+# Human-readable name of the project. Appears in build logs and binary names.
+name = "rust-graphql-server"
+
+# Project version in semantic versioning format (major.minor.patch)
+version = "0.1.0"
+
+# Rust edition to compile with. 
+# Edition 2024 enables the latest Rust features and async improvements.
+edition = "2024"
+
+
+# ======================================================
+# ==================== Dependencies ====================
+# ======================================================
+
+[dependencies]
+
+# actix-web 4 – Asynchronous web framework for Rust.
+# Provides:
+# - HTTP server and routing
+# - Middleware support
+# - Extractors for request data
+# Version 4 is the latest stable release.
+actix-web = "4"
+
+# async-graphql 5 – GraphQL server library for Rust.
+# Provides:
+# - Schema definition
+# - Object types and resolvers
+# - Query, Mutation, and Subscription support
+# Version 5 is the newest major version with async improvements.
+async-graphql = "5"
+
+# async-graphql-actix-web 5 – Integration between async-graphql and actix-web.
+# Allows:
+# - Handling GraphQL HTTP POST requests
+# - Integrating GraphiQL web UI
+# - Using schema with actix-web Data extractor
+async-graphql-actix-web = "5"
+
+# chrono 0.4 – Date and time library.
+# Used for:
+# - Generating timestamps in mutations
+# - Formatting timestamps in ISO8601 (RFC3339)
+chrono = "0.4"
+
+# tokio 1 – Asynchronous runtime required by actix-web and async-graphql.
+# Features:
+# - "rt-multi-thread": multi-threaded runtime for scalable async execution
+# - "macros": enables async macros like #[tokio::main]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+# actix-cors 0.7 – Cross-Origin Resource Sharing middleware for actix-web.
+# Used to allow GraphiQL and frontend apps to access /graphql endpoint from other origins.
+actix-cors = "0.7"
